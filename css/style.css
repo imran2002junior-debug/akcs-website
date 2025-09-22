@@ -1,0 +1,623 @@
+/* ====== 1. إعدادات عامة و إعادة تعيين ====== */
+:root {
+  --primary-color: #d1121d; /* اللون الأحمر الأساسي */
+  --secondary-color: #ffd700; /* اللون الذهبي الثانوي */
+  --dark-color: #333; /* اللون الداكن للنصوص */
+  --light-color: #f8f8f8; /* اللون الفاتح للخلفيات */
+  --light-gray: #f0f0f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  direction: ltr;
+  background-color: #fff;
+  color: var(--dark-color);
+  
+  /* هذا الجزء يضمن بقاء الفوتر في الأسفل */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* هذا الوسم يغلف المحتوى الرئيسي في ملف HTML لضمان التوسع */
+.main-content {
+  flex-grow: 1;
+}
+
+/* ====== 2. الهيدر (Header) ====== */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 50px;
+  background-color: var(--primary-color);
+  color: #fff;
+  position: relative;
+  z-index: 10;
+}
+
+.logo img {
+  height: 45px;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.main-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.main-nav a:hover {
+  color: var(--secondary-color);
+}
+
+.header-icons {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.header-icons img {
+  height: 25px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.header-icons img:hover {
+  transform: scale(1.1);
+}
+
+/* ====== 3. قسم الهيرو (Hero Section) ====== */
+.hero-section {
+  background: url('../images/bg.jpeg') no-repeat center center/cover;
+  height: 600px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 50%;
+}
+
+.campaign-title {
+  font-size: 3.5em;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 25px;
+  line-height: 1.2;
+}
+
+.order-btn {
+  background-color: #fff;
+  color: var(--primary-color);
+  border: none;
+  padding: 15px 35px;
+  font-size: 1.2em;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.order-btn:hover {
+  background-color: var(--light-gray);
+  transform: translateY(-2px);
+}
+
+.hero-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-image {
+  max-width: 90%;
+  height: auto;
+}
+
+.price-tag {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  background-color: #fff;
+  color: var(--primary-color);
+  padding: 12px 22px;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.price-tag span {
+  font-size: 1.4em;
+  display: block;
+  margin-top: 5px;
+}
+
+/* ====== 4. قسم القائمة (Menu Bar) ====== */
+.menu-bar-section {
+  background-color: #fff;
+  padding: 30px 0;
+}
+
+.menu-items-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 50px;
+  gap: 30px;
+}
+
+.menu-items-wrapper::-webkit-scrollbar {
+  display: none;
+}
+.menu-items-wrapper {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.menu-item.active,
+.menu-item:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.menu-item img {
+  height: 60px;
+  width: 60px;
+  border-radius: 50%;
+  background-color: var(--light-gray);
+  padding: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item span {
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--dark-color);
+}
+
+/* ====== 5. قسم العروض الترويجية (Promotions Section) ====== */
+.promotions-section {
+  padding: 50px;
+  background-color: var(--light-color);
+}
+
+.promotions-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 25px;
+}
+
+.promo-card {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.promo-card:hover {
+  transform: translateY(-10px);
+}
+
+.promo-card img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 15px;
+}
+
+.promo-card h2 {
+  font-size: 1.8em;
+  color: var(--primary-color);
+}
+
+.promo-card h3 {
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+.promo-card p {
+  font-size: 0.9em;
+  color: #666;
+  line-height: 1.4;
+}
+
+.promo-card .promo-btn {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.wide-card {
+  grid-column: span 2;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  text-align: right;
+  padding: 25px 40px;
+  gap: 20px;
+}
+
+.wide-card .promo-text {
+  text-align: right;
+  flex-grow: 1;
+}
+
+.wide-card h2 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.big-fish-card {
+  background-color: var(--dark-color);
+  color: #fff;
+}
+
+.big-fish-card h3 {
+  color: #fff;
+}
+
+/* ====== 6. قسم التطبيق (Mobile App Section) ====== */
+.mobile-app-section {
+  background-color: var(--light-color);
+  padding: 60px 50px;
+}
+
+.app-content-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.app-text {
+  flex: 1;
+  max-width: 500px;
+}
+
+.app-title {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.app-description {
+  font-size: 1.1em;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.app-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.app-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.app-btn.app-store {
+  background-color: #000;
+  color: #fff;
+}
+
+.app-btn.google-play {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.app-btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+.app-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.app-phone-image {
+  max-width: 280px;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ====== 7. قسم التواصل الاجتماعي والفيديوهات (Social & Videos Section) ====== */
+.social-video-section {
+  background-color: var(--light-color);
+  padding: 60px 50px;
+}
+
+.social-video-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.section-title {
+  font-size: 2em;
+  font-weight: bold;
+  color: var(--dark-color);
+  margin-bottom: 25px;
+}
+
+.social-section {
+  text-align: right;
+}
+
+.social-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.social-card img {
+  height: 40px;
+}
+
+.social-info h3 {
+  font-size: 1.2em;
+  margin: 0;
+}
+
+.social-info p {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.video-section {
+  text-align: right;
+}
+
+.video-player {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.play-btn img {
+  width: 25px;
+}
+
+/* ====== 8. الفوتر (Footer) ====== */
+.main-footer {
+  background-color: var(--dark-color);
+  color: #fff;
+  padding: 50px 50px 20px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.footer-logo {
+  width: 80px;
+  margin-bottom: 15px;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.social-links img {
+  height: 25px;
+}
+
+.footer-column h4 {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.footer-column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-column li {
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column a:hover {
+  color: var(--primary-color);
+}
+
+.copyright-column {
+  text-align: left;
+  margin-left: auto;
+}
+
+/* ====== 9. التجاوب (Responsive Media Queries) ====== */
+@media (max-width: 992px) {
+  .promotions-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .social-video-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-header {
+    padding: 10px 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .main-nav ul {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .hero-section {
+    flex-direction: column;
+    height: auto;
+    padding: 40px 20px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-image-container {
+    margin-top: 20px;
+  }
+
+  .price-tag {
+    position: static;
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+
+  .menu-items-wrapper {
+    padding: 10px 20px;
+    gap: 20px;
+  }
+
+  .promotions-container {
+    grid-template-columns: 1fr;
+  }
+
+  .wide-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .app-content-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .app-text {
+    max-width: 100%;
+  }
+
+  .app-buttons {
+    justify-content: center;
+  }
+
+  .social-video-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .main-footer .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-column {
+    align-items: center;
+    text-align: center;
+  }
+}
